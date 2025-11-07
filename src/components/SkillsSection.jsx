@@ -11,7 +11,7 @@ const skills=[
     //AI/ML and backend skills
     
     {name: "Python", level:85, category:"AI/ML"},
-    {name: "Machine Leanring", level:80, category:"AI/ML"},
+    {name: "Machine Learning", level:80, category:"AI/ML"},
     {name: "Deep Learning", level:75, category:"AI/ML"},
     {name: "TensorFlow", level:70, category:"AI/ML"},
     {name: "numPy", level:85, category:"AI/ML"},
