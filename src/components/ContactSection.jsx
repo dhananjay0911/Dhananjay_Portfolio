@@ -2,13 +2,27 @@ import { Github, Instagram, Linkedin, Mail, MapPin, Phone, Send } from "lucide-r
 import { cn } from "@/lib/utils";
 import { useToast } from "../hooks/use-toast";
 import { useState } from "react";
+import emailjs from "emailjs-com";
 
 export const ContactSection =() =>{
 
     const {toast}=useToast();
 
     const [isSubmitting,setIsSubmitting]=useState(false);
+
+    const [formData, setFormData]=useState({
+        name:"",
+        email:"",
+        message:"",
+    });
+
+    const handleChange=(e)=>{
+        setFormData({...formData, [e.target.name]: e.target.value});
+    };
+
+
     
+
 
     
     const handleSubmit=(e) =>
@@ -16,14 +30,29 @@ export const ContactSection =() =>{
         e.preventDefault();
         setIsSubmitting(true);
 
+        emailjs.send(
+            "service_ecwab0f",
+            "template_2iqoq8f",
+            {
+                name:formData.name,
+                email:formData.email,
+                message:formData.message
+            },
+            "2d9mt6qHQ6b6GMgU-"
+        )
+
+
         setTimeout(()=>{
             toast({
                 title:"Message Sent!",
                 description: "Thank you for your message.I'll get back to you soon.",
 
             });
+            setFormData({ name: "", email: "", message: "" });
             setIsSubmitting(false);
         },1500)
+
+
         
     };
 
@@ -119,6 +148,8 @@ export const ContactSection =() =>{
                                 id="name" 
                                 name="name" 
                                 required 
+                                value={formData.name}
+                                onChange={handleChange}
                                 className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-primary"
                                 placeholder="Write Your Name..."/>
                         </div>
@@ -131,10 +162,12 @@ export const ContactSection =() =>{
                                   Email
                             </lebel>
                             <input 
-                                type="text" 
+                                type="email" 
                                 id="email" 
                                 name="email" 
                                 required 
+                                value={formData.email}
+                                onChange={handleChange}
                                 className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-primary"
                                 placeholder="john@gmail.com"/>
                         </div>
@@ -151,6 +184,8 @@ export const ContactSection =() =>{
                                 id="message" 
                                 name="message" 
                                 required 
+                                value={formData.message}
+                                onChange={handleChange}
                                 className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-primary resize-none"
                                 placeholder="Hello, I'd like to talk about..."/>
                         </div>
